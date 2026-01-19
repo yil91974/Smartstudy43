@@ -1,0 +1,74 @@
+You are in DEBUG / RECOVERY MODE.
+
+The frontend is completely broken (white screen).
+DO NOT add features.
+DO NOT refactor.
+DO NOT add OpenAI.
+DO NOT add Canvas.
+Your ONLY goal is to restore the UI.
+
+====================================
+SYMPTOMS
+====================================
+- Browser console error:
+  "Invalid hook call"
+  "Cannot read properties of null (reading 'useEffect')"
+- Error originates in <QueryClientProvider>
+- main.tsx only renders <App />
+- queryClient.ts does not use hooks
+- npm ls react react-dom shows a single version
+- UI is fully white
+
+====================================
+ROOT CAUSE (LIKELY)
+====================================
+Vite is bundling React twice at runtime due to:
+- path alias resolution
+- incorrect Vite root configuration
+- prebundled .vite cache corruption
+
+====================================
+MANDATORY FIX STEPS (DO ALL)
+====================================
+
+1) Identify which Vite config file is ACTUALLY USED
+   - Find all vite.config.* files
+   - Confirm which one controls the client build
+
+2) In the ACTIVE Vite config:
+   - Force React deduplication:
+     resolve.dedupe = ["react", "react-dom"]
+   - Force React resolution to node_modules:
+     alias react, react-dom, react-dom/client to root node_modules
+
+3) Clear ALL Vite caches:
+   - node_modules/.vite
+   - client/.vite
+   - dist
+
+4) Verify index.html mounts to #root
+5) Verify App.tsx is rendered exactly once
+6) If necessary, TEMPORARILY remove QueryClientProvider to confirm isolation
+
+====================================
+STRICT RULES
+====================================
+- DO NOT modify server/index.ts
+- DO NOT touch database code
+- DO NOT touch Tailwind config
+- DO NOT change routing
+- DO NOT add dependencies
+- DO NOT move files
+
+====================================
+DELIVERABLES
+====================================
+1) Plain-English explanation of the exact root cause
+2) Minimal fix (fewest lines changed)
+3) List of files modified
+4) Confirmation that UI renders without errors
+
+STOP once UI works.
+DO NOT continue with feature development.
+
+BEGIN DEBUGGING NOW.

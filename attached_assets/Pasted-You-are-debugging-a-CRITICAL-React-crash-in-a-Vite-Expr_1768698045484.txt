@@ -1,0 +1,66 @@
+You are debugging a CRITICAL React crash in a Vite + Express monorepo.
+
+ERROR:
+- "Cannot read properties of null (reading 'useEffect')"
+- "Invalid hook call"
+- Crash occurs in <QueryClientProvider>
+- React versions are correct
+- No duplicate node_modules
+- Vite dedupe has already been attempted
+
+THIS IS NOT A DEPENDENCY ISSUE.
+
+====================================
+ROOT CAUSE (YOU MUST FIX THIS)
+====================================
+The Express server is importing CLIENT (React) code at runtime.
+This causes React to execute in Node, breaking the hook dispatcher.
+
+This often happens due to:
+- server files importing from `@/client` or `@/pages`
+- shared files importing React and used by server
+- barrel exports mixing server and client
+- Replit AI-generated API routes importing frontend utilities
+
+====================================
+YOUR TASK
+====================================
+1) Search the ENTIRE server/ directory for ANY import that:
+   - references client/src
+   - references @/components, @/pages, or React
+   - imports files that import React transitively
+
+2) Identify the FIRST server-side file that imports client code.
+
+3) REMOVE or REPLACE that import.
+   - Server code must NEVER import React or client files.
+
+4) Ensure:
+   - server/ only imports server utilities
+   - client/ only imports client utilities
+   - shared/ contains ONLY plain types / constants (NO React)
+
+5) Re-run the app and confirm:
+   - UI renders
+   - No hook errors
+   - QueryClientProvider works
+
+====================================
+STRICT RULES
+====================================
+- DO NOT add features
+- DO NOT refactor the app
+- DO NOT add dependencies
+- DO NOT change React versions
+- DO NOT change routing
+- DO NOT touch Tailwind
+
+====================================
+DELIVERABLES
+====================================
+1) Exact file and line that caused the issue
+2) Explanation of why it broke React
+3) Minimal fix applied
+4) Confirmation UI is restored
+
+BEGIN IMMEDIATELY.

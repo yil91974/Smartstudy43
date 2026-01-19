@@ -1,0 +1,138 @@
+You are a senior full-stack engineer working inside an EXISTING Replit project.
+DO NOT refactor the entire app. Make MINIMAL, ISOLATED additions only.
+
+PROJECT CONTEXT:
+- Backend: Express (server/index.ts), TypeScript
+- DB: Postgres + Drizzle ORM
+- Frontend: React + Vite + Tailwind (shadcn-style)
+- Routing: wouter
+- Data fetching: @tanstack/react-query
+- Secrets available via process.env
+
+ENVIRONMENT VARIABLES:
+REQUIRED:
+- OPENAI_API_KEY
+- CANVAS_REDIRECT_URI
+
+OPTIONAL (may be missing — DO NOT assume they exist):
+- CANVAS_CLIENT_ID
+- CANVAS_CLIENT_SECRET
+
+If optional Canvas keys are missing, the app MUST still work fully using manual grades.
+
+GOAL:
+Add OpenAI-powered features safely without breaking the UI.
+
+FEATURES TO ADD:
+
+========================
+PART 1 — OpenAI Setup (SERVER ONLY)
+========================
+- Install and use the official OpenAI Node SDK.
+- NEVER import OpenAI in client code.
+- Create a small utility file: server/ai/openai.ts
+- Initialize OpenAI using process.env.OPENAI_API_KEY.
+- Add a helper function callOpenAI(prompt, schema?) that:
+  - sends a request
+  - enforces JSON-only output
+  - validates with Zod
+  - retries once on invalid output
+
+========================
+PART 2 — AI Endpoint: Quick Add (SAFE FIRST FEATURE)
+========================
+Add this endpoint ONLY (do not add others yet):
+
+POST /api/ai/parse-task
+
+Input:
+{
+  "text": "Calc test Friday chapters 5–7, hard, 2 hours"
+}
+
+OpenAI must return structured JSON:
+{
+  "title": string,
+  "subject": string,
+  "dueDate": ISO string | null,
+  "difficulty": number (1–5),
+  "estimatedMinutes": number,
+  "tags": string[]
+}
+
+- Validate output with Zod.
+- If OpenAI fails, return a friendly error.
+- DO NOT write to the DB here — just return parsed data.
+
+========================
+PART 3 — Frontend Integration (MINIMAL)
+========================
+- Add a small “Quick Add” input at the top of the Tasks page.
+- When submitted:
+  - call POST /api/ai/parse-task
+  - prefill the existing CreateTaskDialog with returned fields
+- Do NOT redesign the page.
+- Do NOT change routing.
+
+========================
+PART 4 — Manual Grades + Study Time Logic (NO CANVAS)
+========================
+Add manual grade support (Canvas optional):
+
+DB:
+- Add table: manual_grades
+  fields: id, subject, assignment, score, points_possible, date
+
+Server:
+- POST /api/grades/manual
+- GET /api/grades/summary
+
+Logic:
+- Compute current grade per subject
+- Store targetGrade per subject (default 90)
+- Compute recommended weekly minutes:
+
+requiredPoints = max(0, targetGrade - currentGrade)
+hoursNeeded = requiredPoints / max(0.25, efficiency)
+minutes = clamp(hoursNeeded * 60, 30, 600)
+
+- Store efficiency (points/hour) and adjust when grades improve or decline.
+
+========================
+PART 5 — Canvas Keys (OPTIONAL, GATED)
+========================
+- Detect Canvas availability like this:
+
+const canvasEnabled =
+  !!process.env.CANVAS_CLIENT_ID &&
+  !!process.env.CANVAS_CLIENT_SECRET;
+
+- If canvasEnabled === false:
+  - Hide “Connect Canvas” UI
+  - Show message: “Manual grade entry enabled”
+  - Do NOT attempt OAuth or API calls
+
+DO NOT implement Canvas OAuth yet.
+Just scaffold detection + graceful fallback.
+
+========================
+PART 6 — SAFETY RULES (VERY IMPORTANT)
+========================
+- Do NOT modify vite.config.ts
+- Do NOT touch routing logic
+- Do NOT move files between folders
+- Do NOT assume Canvas access exists
+- If unsure, choose the least destructive option
+
+========================
+OUTPUT REQUIREMENTS:
+1) List all files added/changed
+2) Provide full code ONLY for new files
+3) Provide diffs for modified files
+4) Include a short test checklist:
+   - Open Tasks page
+   - Use Quick Add
+   - Enter manual grade
+   - See study minutes update
+
+BEGIN IMPLEMENTATION NOW.

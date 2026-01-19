@@ -1,0 +1,85 @@
+You are debugging an EXISTING Replit project with a FULLY BROKEN FRONTEND (white screen).
+
+CRITICAL SYMPTOMS:
+- Browser console shows:
+  "Invalid hook call"
+  "Cannot read properties of null (reading 'useEffect')"
+  Error occurs inside <QueryClientProvider>
+- React versions are correct and deduped via npm
+- main.tsx is correct and only renders <App />
+- queryClient.ts does NOT use hooks
+- UI is completely white
+
+GOAL:
+RESTORE THE FRONTEND UI.
+DO NOT ADD FEATURES.
+DO NOT ADD AI.
+DO NOT ADD CANVAS.
+DO NOT REFACTOR THE APP.
+
+This is a RECOVERY task only.
+
+--------------------------------
+STRICT RULES (IMPORTANT):
+--------------------------------
+- DO NOT touch server/index.ts logic
+- DO NOT modify database code
+- DO NOT add new dependencies
+- DO NOT add new providers
+- DO NOT move files between folders
+- DO NOT touch Tailwind config
+- DO NOT change routing
+- DO NOT assume Canvas or OpenAI keys exist
+
+--------------------------------
+WHAT YOU MUST CHECK AND FIX:
+--------------------------------
+
+1) Verify that ONLY ONE copy of React is bundled at runtime
+   - If needed, force Vite deduplication correctly
+   - Ensure no alias or path resolution causes duplicate React imports
+
+2) Inspect client/vite.config.ts carefully
+   - Ensure root, resolve.alias, and build.outDir are correct
+   - Ensure Vite is serving from the correct client root
+   - Ensure no accidental duplicate Vite config exists
+
+3) Verify App.tsx provider tree
+   - Ensure QueryClientProvider is not imported from an incorrect path
+   - Ensure no hooks are called outside function components
+   - Ensure providers are not conditionally rendered
+
+4) Verify index.html mounting
+   - Ensure <div id="root"></div> exists
+   - Ensure main.tsx matches the mount target
+
+5) Temporarily REMOVE QueryClientProvider to isolate the crash
+   - If removing it restores UI, fix the provider integration
+   - If UI still fails, continue tracing React resolution
+
+--------------------------------
+DEBUGGING REQUIREMENTS:
+--------------------------------
+You MUST:
+- Add temporary console.logs to confirm which file crashes first
+- Identify the EXACT file and line causing the hook dispatcher to be null
+- Explain the root cause in plain English
+
+--------------------------------
+DELIVERABLES:
+--------------------------------
+1) A short explanation of the root cause (1–2 paragraphs max)
+2) A minimal fix (fewest possible lines changed)
+3) Explicit list of files modified
+4) Confirmation checklist:
+   - UI renders
+   - No console errors
+   - React Query works again
+
+IMPORTANT:
+If you are unsure, STOP and DEBUG.
+Do NOT guess.
+Do NOT rewrite.
+Fix the white screen FIRST.
+
+BEGIN DEBUGGING NOW.

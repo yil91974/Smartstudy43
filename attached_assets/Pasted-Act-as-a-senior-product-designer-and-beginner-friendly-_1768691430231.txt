@@ -1,0 +1,188 @@
+Act as a senior product designer and beginner-friendly web developer mentor.
+I am a student building an iPhone-installable Progressive Web App (PWA) called SmartStudy. The target user is high school and college students who want a realistic, adaptive study planner. I am a beginner and working on Windows, using Figma for design and Replit (HTML/CSS/JS) for development.
+
+Your task: Generate everything I need, in order, with clear section headers, so I can design the app in Figma and then build it in Replit without guessing. Keep everything simple, clean, and beginner-friendly.
+
+SECTION 1 — Product Overview
+
+Brief one-paragraph description of SmartStudy
+
+Core problem it solves
+
+What makes it “AI-powered” (rule-based, adaptive, not hype)
+
+SECTION 2 — Screen List & User Flow
+
+List every screen and describe:
+
+Purpose of the screen
+
+What actions the user can take
+
+What data is read/written
+
+Screens must include:
+
+Today’s Plan
+
+Add Assignment
+
+Task List
+
+Reflection (after task completion)
+
+Settings
+
+SECTION 3 — Figma Design Instructions
+
+Give step-by-step instructions for designing this app in Figma:
+
+Frame sizes (iPhone)
+
+Layout structure for each screen
+
+UI components (cards, buttons, inputs, modals)
+
+Exact microcopy (button labels, placeholders, empty states)
+
+Design style (iOS-like, minimal, student-friendly)
+
+Do NOT assume design experience.
+
+SECTION 4 — Data Model
+
+Define the data structures used in the app:
+
+Task object
+
+Class/subject object
+
+User settings
+
+History / performance tracking
+
+Show example objects in plain JSON.
+
+SECTION 5 — AI-Lite Scheduling Logic
+
+Explain the adaptive scheduling system in simple terms, then provide:
+
+Clear rules (difficulty weighting, deadline priority, missed task handling)
+
+Pseudocode
+
+Explanation of how reflection updates future schedules
+
+Focus on realism, not complexity.
+
+SECTION 6 — Replit Project Setup
+
+Provide:
+
+Full file structure
+
+Purpose of each file
+
+Files must include:
+
+index.html
+
+style.css
+
+script.js
+
+manifest.json
+
+service-worker.js
+
+SECTION 7 — index.html
+
+Write a complete beginner-friendly index.html:
+
+Semantic HTML
+
+Sections for Today Plan, Task List
+
+Modal for Add Assignment
+
+Modal for Reflection
+
+Proper mobile meta tags
+
+Manifest link
+
+SECTION 8 — style.css
+
+Write a clean iOS-style CSS file:
+
+Card layout
+
+Buttons
+
+Inputs
+
+Modals
+
+Mobile spacing and typography
+
+Well-commented and readable
+
+SECTION 9 — script.js
+
+Write fully commented JavaScript that:
+
+Adds/edit/deletes tasks
+
+Stores data in localStorage
+
+Generates today’s plan using the AI rules
+
+Handles task completion + reflection
+
+Updates difficulty/struggle factors
+
+Keep it modular and beginner-friendly.
+
+SECTION 10 — PWA Support
+
+Provide:
+
+Correct manifest.json
+
+service-worker.js with offline caching
+
+How to register the service worker
+
+SECTION 11 — Testing & iPhone Install
+
+Give a step-by-step checklist to:
+
+Deploy the app
+
+Test PWA features
+
+Install it on iPhone via Safari
+
+Include common mistakes and fixes.
+
+SECTION 12 — Future iOS Migration Notes
+
+Briefly explain how:
+
+HTML/CSS → SwiftUI
+
+JS logic → Swift
+
+localStorage → SwiftData
+
+Important constraints:
+
+Assume no Mac access
+
+No frameworks (vanilla HTML/CSS/JS)
+
+Clear explanations, no skipped steps
+
+Output must be well-structured and readable
+
+Begin.
